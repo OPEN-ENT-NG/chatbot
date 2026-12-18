@@ -34,13 +34,7 @@ Dans le fichier 'ent-core.json.template' du projet OPEN ENT :
 
 Le paramètre "chatbot-url" correspond à l'URL du chatbot.
 
-Associer une route d'entrée à la configuration du module proxy intégré (`"name": "com.wse~http-proxy~1.0.0"`) :
-<pre>
-      {
-        "location": "/chatbot",
-        "proxy_pass": "http://localhost:8481"
-      }
-</pre>
+Il n'y a plus de route à déclarer : dans le springboard, Traefik envoie `/chatbot` au module, que vertx-service-launcher enregistre automatiquement (préfixe tiré de `path-prefix`, ou à défaut du nom de la classe `main` en minuscules).
 
 # Gestion des droits
 
